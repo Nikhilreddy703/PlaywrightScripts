@@ -16,7 +16,6 @@ export default defineConfig({
     ['html', { outputFolder: 'playwright-report', open: 'never' }],
     ['junit', { outputFile: 'test-results/junit.xml' }],   // Jenkins "Test Result Trend"
     ['json', { outputFile: 'test-results/results.json' }],
-    ['allure-playwright', { resultsDir: 'allure-results', detail: true, suiteTitle: true }],
   ],
   use: {
     baseURL: process.env.BASE_URL ?? 'https://automate-manual.vercel.app',

@@ -2,7 +2,7 @@
 
 Target: https://automate-manual.vercel.app (login-gated practice lab, locators are stable `id`s).
 
-## Test plan (6 spec files, 44 tests)
+## Test plan (7 spec files, 46 tests)
 | Spec | Area | Cases |
 |---|---|---|
 | auth.spec.ts | Login / logout / title | AUTH-01..07 |
@@ -18,18 +18,16 @@ Tags: `@smoke` (fast gate), `@regression` (everything), `@intentional-fail` (TBL
     npm ci && npx playwright install chromium
     npm test                # all      | npm run test:smoke
     npm run report          # Playwright HTML report
-    npm run allure:generate && npm run allure:open   # needs Java
 
 ## Reports produced per run
-`playwright-report/` (HTML, with traces/screenshots/video), `test-results/junit.xml`, `test-results/results.json`, `allure-results/`.
+`playwright-report/` (HTML, with traces/screenshots/video), `test-results/junit.xml`, `test-results/results.json`.
 
-## Jenkins
-1. `docker compose -f docker-compose.jenkins.yml up -d` -> http://localhost:8080
-2. Install plugins: Pipeline, Docker Pipeline, JUnit, HTML Publisher, Allure.  Add Allure Commandline tool named `allure`.
-3. New *Pipeline* job -> "Pipeline script from SCM" -> your repo (push this folder to Git first) -> `Jenkinsfile`.
-4. Build with Parameters (SUITE / ALL_BROWSERS / BASE_URL). Failing tests make the build UNSTABLE, reports still publish.
-HTML Publisher may render blank due to Jenkins CSP; fix once in Script Console:
-`System.setProperty("hudson.model.DirectoryBrowserSupport.CSP", "")`.
+## Jenkins (Windows, no Docker, no Allure)
+1. Install Node.js LTS and Git, then Jenkins (Windows installer from jenkins.io; it asks for / installs Java).
+2. Open http://localhost:8080, install the suggested plugins, plus **HTML Publisher** (optional).
+3. New Item -> Pipeline -> Pipeline script from SCM -> Git -> this repo, branch `main`, script path `Jenkinsfile`.
+4. Build with Parameters (SUITE / BASE_URL). Failing tests make the build UNSTABLE (yellow); reports still publish.
+Jenkins' service account must be able to see `node`/`npm` on PATH (restart the Jenkins service after installing Node).
 GitHub Actions equivalent: `.github/workflows/playwright.yml`.
 
 ## Vercel bot protection
