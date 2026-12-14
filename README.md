@@ -26,7 +26,7 @@ Tags: `@smoke` (fast gate), `@regression` (everything), `@intentional-fail` (TBL
 1. Install Node.js LTS and Git, then Jenkins (Windows installer from jenkins.io; it asks for / installs Java).
 2. Open http://localhost:8080, install the suggested plugins, plus **HTML Publisher** (optional).
 3. New Item -> Pipeline -> Pipeline script from SCM -> Git -> this repo, branch `main`, script path `Jenkinsfile`.
-4. Build with Parameters (SUITE / BASE_URL). Failing tests make the build UNSTABLE (yellow); reports still publish.
+4. Build with Parameters (ENV = dev/stg/prod, SUITE). One job serves every environment: the URL for each ENV is in the map at the top of the `Jenkinsfile`. Failing tests make the build UNSTABLE (yellow); reports still publish.
 Jenkins' service account must be able to see `node`/`npm` on PATH (restart the Jenkins service after installing Node).
 GitHub Actions equivalent: `.github/workflows/playwright.yml`.
 
