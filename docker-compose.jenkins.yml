@@ -1,0 +1,12 @@
+# Local Jenkins (no Java install needed):  docker compose -f docker-compose.jenkins.yml up -d
+# UI: http://localhost:8080   admin password: docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
+services:
+  jenkins:
+    image: jenkins/jenkins:lts-jdk17
+    container_name: jenkins
+    user: root
+    ports: ["8080:8080", "50000:50000"]
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock   # lets the Jenkinsfile run its Docker agent
+volumes: { jenkins_home: {} }
