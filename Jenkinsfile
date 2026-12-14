@@ -4,7 +4,7 @@ pipeline {
   agent any
   parameters {
     choice(name: 'SUITE', choices: ['regression', 'smoke', 'all'], description: 'Which tests to run')
-    string(name: 'BASE_URL', defaultValue: 'https://automate-manual.vercel.app', description: 'Application under test')
+    choice(name: 'BASE_URL', choices: ['https://automate-manual.vercel.app','https://stg.automate-manual.vercel.app','https://prod.automate-manual.vercel.app'], description: 'Application under test')
   }
   environment { CI = 'true'; BASE_URL = "${params.BASE_URL}" }
   options { timestamps(); timeout(time: 20, unit: 'MINUTES') }
