@@ -41,6 +41,11 @@ pipeline {
           // A failing test must not stop the pipeline before reports are published.
           def rc = bat(returnStatus: true, script: "npx playwright test ${grep}")
           if (rc != 0) { unstable("Playwright reported failures (exit ${rc})") }
+          // One-line result shown on the build page, e.g. 'passed=45 failed=1 ...'
+          def out = bat(returnStdout: true, script: '@node scripts/summary.js').trim()
+          env.RESULT_LINE = out.readLines().last()
+          currentBuild.description = "Env: ${params.ENV} | ${env.BASE_URL}<br>Result: ${env.RESULT_LINE}"
+          echo "RESULT [${params.ENV}] ${env.RESULT_LINE}"
         }
       }
     }
